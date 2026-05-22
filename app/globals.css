@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text font-body antialiased;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-extrabold text-text;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-weight: 800; }
+  h2 { font-weight: 800; }
+  h3 { font-weight: 700; }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-border rounded-card p-6 transition-all duration-200
+           hover:-translate-y-0.5 hover:border-accent hover:shadow-glow;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 px-5 py-3 rounded-lg font-semibold
+           bg-accent text-bg border-2 border-accent text-sm
+           transition-all duration-200 hover:bg-transparent hover:text-accent;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-1.5 px-5 py-3 rounded-lg font-semibold
+           bg-transparent text-text border-2 border-border text-sm
+           transition-all duration-200 hover:border-accent hover:text-accent;
+  }
+
+  .section-label {
+    @apply inline-block text-accent text-xs font-bold tracking-widest uppercase mb-2;
+  }
+
+  .glass-card {
+    @apply bg-surface/60 backdrop-blur-md border border-white/5 rounded-card p-6;
+  }
+
+  .highlight-box {
+    @apply bg-accent/10 border border-accent/25 rounded-card p-6;
+  }
+
+  .highlight-box-purple {
+    @apply bg-accent-alt/10 border border-accent-alt/25 rounded-card p-6;
+  }
+
+  .disclaimer {
+    @apply bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4 text-sm text-muted flex gap-2;
+  }
+
+  .tag-green {
+    @apply inline-block px-3 py-0.5 rounded-full text-xs font-semibold bg-accent/10 text-accent;
+  }
+
+  .tag-purple {
+    @apply inline-block px-3 py-0.5 rounded-full text-xs font-semibold bg-accent-alt/10 text-violet-400;
+  }
+
+  .tag-red {
+    @apply inline-block px-3 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400;
+  }
+
+  .fade-in {
+    @apply opacity-0 translate-y-4;
+    animation: none;
+  }
+
+  .fade-in.visible {
+    @apply animate-fade-up opacity-100 translate-y-0;
+  }
+}
